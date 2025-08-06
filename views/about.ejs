@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Arnolds pet store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>About Arnolds pet store</h1>
+        <p>Welcome to the Arnolds Pet Store. We are committed to providing the best quality pets for adoption and sale. Our mission is to ensure every pet finds a loving home. Thank you for visiting!</p>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>
+
+
+/* contact.ejs */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Arnolds pet store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Arnolds pet store</h1>
+        <% if (alert) { %>
+            <div class="alert"><%= alert %></div>
+        <% } %>
+        <form action="/contact" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required><br>
+            <input type="email" name="email" placeholder="Your Email" required><br>
+            <textarea name="message" placeholder="Your Message" required></textarea><br>
+            <button type="submit">Send Message</button>
+        </form>
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>

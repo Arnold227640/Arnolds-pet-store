@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add a New Pet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <% if (alert) { %>
+            <div class="alert"><%= alert %></div>
+        <% } %>
+        <h1>Add a New Pet</h1>
+        <form action="/add-pet" method="POST" enctype="multipart/form-data">
+            <label>Pet Name:</label>
+            <input type="text" name="name" required>
+            <label>Price:</label>
+            <input type="number" name="price" required>
+            <label>Description:</label>
+            <textarea name="description" required></textarea>
+            <label>Upload Image:</label>
+            <input type="file" name="image" accept="image/*">
+            <button type="submit">Add Pet</button>
+        </form>
+        <a href="/" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

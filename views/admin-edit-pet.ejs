@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Pet</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Pet - <%= pet.name %></h1>
+        <form action="/admin/edit-pet/<%= pet.id %>" method="POST" enctype="multipart/form-data">
+            <label>Pet Name:</label>
+            <input type="text" name="name" value="<%= pet.name %>" required>
+            <label>Price:</label>
+            <input type="number" name="price" value="<%= pet.price %>" required>
+            <label>Description:</label>
+            <textarea name="description" required><%= pet.description %></textarea>
+            <label>Change Image:</label>
+            <input type="file" name="image" accept="image/*">
+            <button type="submit">Update Pet</button>
+        </form>
+        <a href="/admin/dashboard" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

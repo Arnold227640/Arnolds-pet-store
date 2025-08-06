@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= pet.name %> - Details</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1><%= pet.name %></h1>
+        <% if (pet.image) { %>
+            <img src="/uploads/<%= pet.image %>" alt="<%= pet.name %>" class="pet-item">
+        <% } else { %>
+            <img src="/images/placeholder.png" alt="No Image" class="pet-item">
+        <% } %>
+        <h3>Price: $<%= pet.price %></h3>
+        <p><%= pet.description %></p>
+        <form action="/buy/<%= pet.id %>" method="POST">
+            <button type="submit" class="buy-btn">Buy Now</button>
+        </form>
+        <a href="/" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-links">
+            <a href="/">Home</a> | 
+            <a href="/logout">Logout</a>
+        </div>
+
+        <h1>My Orders (Cart)</h1>
+
+        <% if (purchases.length === 0) { %>
+            <p>Your cart is empty!</p>
+        <% } else { %>
+            <div class="pet-list">
+                <% purchases.forEach(order => { %>
+                    <div class="pet-item">
+                        <h2><%= order.petName %> - $<%= order.price %></h2>
+                        <% if (order.image) { %>
+                            <img src="/uploads/<%= order.image %>" alt="<%= order.petName %>">
+                        <% } else { %>
+                            <img src="/images/placeholder.png" alt="No Image">
+                        <% } %>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
